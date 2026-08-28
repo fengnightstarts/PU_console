@@ -73,10 +73,10 @@ class UserDataManager:
         selectedSchool = None
         if not matchSchoolList:
             return None
-        if len(school_list) > 1:
+        if len(matchSchoolList) > 1:
             selectedSchool = self.selectSchool(matchSchoolList)
-        elif len(school_list) == 1:
-            selectedSchool = school_list[0]
+        elif len(matchSchoolList) == 1:
+            selectedSchool = matchSchoolList[0]
         else:
             print("No schools found.")
             return None
@@ -90,7 +90,11 @@ class UserDataManager:
         sid = None
         while not sid:
             school_name = input("请输入学校名称: ")
-            sid = int(self.getSID(school_name))
+            try:
+                sid = int(self.getSID(school_name))
+            except Exception:
+                print("获取学校ID失败, 请重新输入学校名称")
+                sid = None
         new_user = {
             'userName': user_name,
             'password': password,
